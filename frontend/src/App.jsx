@@ -8,11 +8,15 @@ import SummaryCard from './components/SummaryCard'
 import SIPCalculator from './components/SipCalculator'
 import AdminDashboard from './components/Admindashboard'
 
-const BACKEND_URL = 'http://localhost:8000'
-const SESSION_ID  = 'session_' + Math.random().toString(36).slice(2, 10)
+const BACKEND_URL  = import.meta.env.VITE_BACKEND_URL  || 'http://localhost:8000'
+const SESSION_ID   = 'session_' + Math.random().toString(36).slice(2, 10)
 
-const GROQ_API_KEY = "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"
-const GROQ_MODEL   = "llama-3.3-70b-versatile"
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY
+const GROQ_MODEL   = import.meta.env.VITE_GROQ_MODEL   || 'llama-3.3-70b-versatile'
+
+if (!GROQ_API_KEY) {
+  console.error('[ET Concierge] VITE_GROQ_API_KEY is not set. Add it to your .env file.')
+}
 
 const ET_PRODUCTS = [
   { id: 1, name: "ET Prime",          tag: "RECOMMENDED",  desc: "Expert analysis, exclusive market reports & predictions curated for you.", icon: "⭐", color: "#f5a623", priority: 3, cta: "Start Free Trial →",     url: "https://economictimes.indiatimes.com/prime" },
